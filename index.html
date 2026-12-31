@@ -1,0 +1,10 @@
+cd /home/claude
+python3 -c "
+with open('index.html','r',encoding='utf-8') as f:
+    html = f.read()
+assert html.count('function attemptPlay') == 1
+assert 'window.INTRO_VIDEO_B64' in html
+print('OK, size:', len(html))
+"
+cp index.html /mnt/user-data/outputs/index.html
+ls -lh /mnt/user-data/outputs/index.html
